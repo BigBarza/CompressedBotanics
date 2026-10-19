@@ -11,6 +11,7 @@
     "FloralEntropyMixin",
     "HydroangeasMixin",
     "ManaPoolMixin",
+    "PebbleRegistryMixin",
     "RetainerEntityMixin",
     "cocoon.CocoonBlockEntityMixin",
     "cocoon.CocoonMixin",

@@ -55,25 +55,27 @@ public class CompressedBotanics {
     }
     //Yes, this looks cursed. But hey, if it works...
     public void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            DispenserBlock.registerBehavior(BotaniaItems.pebble, new AbstractProjectileDispenseBehavior() {
-                @Override
-                protected @NotNull Projectile getProjectile(@NotNull Level level, @NotNull Position position, @NotNull ItemStack stack) {
-                    ThrownPebbleEntity pebble = new ThrownPebbleEntity(PebbleRegistry.THROWN_PEBBLE.get(), level);
-                    pebble.setPos(position.x(), position.y(), position.z());
-                    return pebble;
-                }
-                @Override
-                //Change this to set the accuracy, default is 6
-                protected float getUncertainty(){
-                    return 10f;
-                }
-                //Change this to set the speed, this is NOT the damage!
-                protected float getPower(){
-                    return (float) (Math.random()/2)+0.25f;
-                }
+        if(CommonConfig.THROWABLE_PEBBLES.get()){
+            event.enqueueWork(() -> {
+                DispenserBlock.registerBehavior(BotaniaItems.pebble, new AbstractProjectileDispenseBehavior() {
+                    @Override
+                    protected @NotNull Projectile getProjectile(@NotNull Level level, @NotNull Position position, @NotNull ItemStack stack) {
+                        ThrownPebbleEntity pebble = new ThrownPebbleEntity(PebbleRegistry.THROWN_PEBBLE.get(), level, 1);
+                        pebble.setPos(position.x(), position.y(), position.z());
+                        return pebble;
+                    }
+                    @Override
+                    //Change this to set the accuracy, default is 6
+                    protected float getUncertainty(){
+                        return 10f;
+                    }
+                    //Change this to set the speed, this is NOT the damage!
+                    protected float getPower(){
+                        return (float) (ThrownPebbleEntity.random.nextFloat())+0.25f;
+                    }
+                });
             });
-        });
+        }
     }
 
 }

@@ -6,6 +6,7 @@ import com.pression.compressedbotanics.recipe.FloralEntropyRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -30,6 +31,9 @@ public class FloralEntropyMixin {
     @Unique private boolean decayFlag = false; //This indicates when the flower CAN decay, assuming the mana condition passes.
     @Unique GeneratingFlowerBlockEntity flower = (GeneratingFlowerBlockEntity)(Object)this; //I don't know if it SHOULD work up here, but it does, so i'm not complaining.
     @Shadow(remap = false) private int mana; //This just accesses the flower's internal mana storage. DO NOT MODIFY HERE, call flower.addMana(int) instead.
+
+    @Unique
+    private static final RandomSource random = RandomSource.create();
 
     //currently unused
     @Inject(method = "<init>", at = @At("TAIL"))
@@ -68,14 +72,14 @@ public class FloralEntropyMixin {
     private void onTickFlower(CallbackInfo ci){
         //Additional failsafe for a null level.
         if(flower.getLevel() == null || flower.getLevel().isClientSide()) return; //Weird stuff happens if this is not checked.
-        if(Math.random() < 0.05F){ //Note: if adjusting this, adjust also the chance multiplier in calcDecayChance
+        if(random.nextFloat() < 0.05F){ //Note: if adjusting this, adjust also the chance multiplier in calcDecayChance
             FloralEntropyRecipe recipe = FloralEntropyRecipe.getResult(BlockEntityType.getKey(flower.getType()), (ServerLevel) flower.getLevel()); //NOTE: This does NOT care for the variant of flower, be it floating, or chibi (Petit).
             if(!decayFlag && recipe != null){
-                    if(Math.random() <= calcDecayChance(flower.ticksExisted, recipe.getMaxDecayTicks(), recipe.getMinDecayTicks())) decayFlag = true;
+                    if(random.nextDouble() <= calcDecayChance(flower.ticksExisted, recipe.getMaxDecayTicks(), recipe.getMinDecayTicks())) decayFlag = true;
             }
             if(recipe != null && decayFlag && manaTally >= recipe.getMinTalliedMana()) { //Recheck the recipe, in case it has reloaded. Even if i implement proper recipe reloading, decayflag probably shouldn't be reset.
                 double decayChance = calcDecayChance(flower.ticksExisted, recipe.getMaxDecayTicks(), recipe.getMinDecayTicks());
-                if(Math.random() <= decayChance) entropyTime(flower, recipe); //Decay chance rolled, it's e n t r o p y time.
+                if(random.nextDouble() <= decayChance) entropyTime(flower, recipe); //Decay chance rolled, it's e n t r o p y time.
             }
         }
     }

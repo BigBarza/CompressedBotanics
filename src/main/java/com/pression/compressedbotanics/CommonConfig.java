@@ -17,6 +17,7 @@ public class CommonConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> NO_RUNE_REFUND;
     public static final ForgeConfigSpec.ConfigValue<Boolean> HYDROANGEAS_DECAY;
     public static final ForgeConfigSpec.ConfigValue<Integer> FABULOUS_POOL_CAPACITY;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> THROWABLE_PEBBLES;
 
     static {
         BUILDER.push("Compressed Botanics Config");
@@ -43,6 +44,8 @@ public class CommonConfig {
                 .define("Enable Natural Hydroangeas Decay", true);
         FABULOUS_POOL_CAPACITY = BUILDER.comment("Capacity of the Fabolous Mana Pool. Default is 1000000. Yes, numerical mana, deal with it.")
                 .defineInRange("Fabulous Pool Mana Capacity", 1000000, 1, Integer.MAX_VALUE);
+        THROWABLE_PEBBLES = BUILDER.comment("Whether to make the Garden of Glass pebbles usable as an improvised thrown weapon")
+                .define("Stone Thy Foes", true);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }
