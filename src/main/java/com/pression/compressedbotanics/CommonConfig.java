@@ -18,6 +18,7 @@ public class CommonConfig {
     public static final ForgeConfigSpec.ConfigValue<Boolean> HYDROANGEAS_DECAY;
     public static final ForgeConfigSpec.ConfigValue<Integer> FABULOUS_POOL_CAPACITY;
     public static final ForgeConfigSpec.ConfigValue<Boolean> THROWABLE_PEBBLES;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> PATCH_CRAFTING_MENU;
 
     static {
         BUILDER.push("Compressed Botanics Config");
@@ -46,6 +47,8 @@ public class CommonConfig {
                 .defineInRange("Fabulous Pool Mana Capacity", 1000000, 1, Integer.MAX_VALUE);
         THROWABLE_PEBBLES = BUILDER.comment("Whether to make the Garden of Glass pebbles usable as an improvised thrown weapon")
                 .define("Stone Thy Foes", true);
+        PATCH_CRAFTING_MENU = BUILDER.comment("Enables a patch to how crafting grids are emptied. It fixes excessive server load from the Manufactory Halo. The config is here as a failsafe.")
+                .define("Patch Crafting Grid Clearing", true);
         BUILDER.pop();
         SPEC = BUILDER.build();
     }

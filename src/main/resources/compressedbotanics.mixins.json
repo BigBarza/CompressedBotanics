@@ -18,6 +18,7 @@
     "emi.ApothecaryEMIMixin",
     "emi.PureDaisyEMIMixin",
     "emi.RunicAltarEMIMixin",
+    "ServerPlaceRecipeMixin",
     "ponder_compat.PonderSceneMixin",
     "runic_altar.HeadRecipeSerializerMixin",
     "runic_altar.RunicAltarMixin",
