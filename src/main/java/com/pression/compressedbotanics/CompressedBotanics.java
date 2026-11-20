@@ -52,6 +52,7 @@ public class CompressedBotanics {
     //For some bloody reason, these don't work elsewhere. So they'll just stay here.
     public void clientSetup(FMLClientSetupEvent event){
         EntityRenderers.register(PebbleRegistry.THROWN_PEBBLE.get(), ThrownItemRenderer::new);
+
     }
     //Yes, this looks cursed. But hey, if it works...
     public void commonSetup(FMLCommonSetupEvent event) {
