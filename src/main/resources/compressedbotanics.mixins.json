@@ -21,6 +21,7 @@
     "emi.InfusionEMIMixin",
     "emi.PureDaisyEMIMixin",
     "emi.RunicAltarEMIMixin",
+    "infusion.InfusionCatalystReplacementMixin",
     "infusion.InfusionRecipeMixin",
     "infusion.InfusionRecipeSerializerMixin",
     "jei.InfusionJEICreateCompat",
