@@ -118,6 +118,7 @@ public class FloralEntropyMixin {
     private double calcDecayChance(int timeOriginal, int max, int min){
         if(max <= 0) return 1; // because of fucking course the first one i try, i set a max time of 0.
         if(timeOriginal < min) return 0; //If we haven't passed the minimum time, the check should always fail.
+        if(max == min) return 1; //Prevent divide by 0.
         int time = timeOriginal; //Idk if it's a pointer, and i don't wanna find out.
         time -= min; //subtract min from both time and max since we want the curve to be from min to max
         max -=min;
